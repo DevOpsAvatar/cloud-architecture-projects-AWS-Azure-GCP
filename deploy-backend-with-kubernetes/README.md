@@ -38,7 +38,7 @@ I chose this project to learn how to deploy containerized applications to a mana
 
 ![Architecture of the Flask backend deployed to Amazon EKS: GitHub to EC2, image pushed to ECR, cluster created with eksctl, manifests applied with kubectl, pods pull the image and a NodePort Service routes client traffic on port 8080](architecture.gif)
 
-The animation walks through the flow in six steps:
+The animation shows data moving along every connection, in six steps:
 
 1. I clone the Flask backend from GitHub onto the EC2 instance.
 2. I build the Docker image and push it to Amazon ECR.
