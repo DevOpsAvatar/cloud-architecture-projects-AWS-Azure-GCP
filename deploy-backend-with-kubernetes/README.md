@@ -34,6 +34,21 @@ This project took me about 1.5 to 2 hours. The most challenging part was waiting
 
 I chose this project to learn how to deploy containerized applications to a managed Kubernetes service on AWS.
 
+## Architecture
+
+![Architecture of the Flask backend deployed to Amazon EKS: GitHub to EC2, image pushed to ECR, cluster created with eksctl, manifests applied with kubectl, pods pull the image and a NodePort Service routes client traffic on port 8080](architecture.gif)
+
+The animation walks through the flow in six steps:
+
+1. I clone the Flask backend from GitHub onto the EC2 instance.
+2. I build the Docker image and push it to Amazon ECR.
+3. I create the EKS cluster from the same instance with `eksctl`.
+4. I apply the Deployment and Service manifests with `kubectl`.
+5. The worker nodes pull the image from ECR and start the pods.
+6. A client request reaches the NodePort Service on port 8080, which routes it to the pods.
+
+The editable source is [`architecture.drawio`](architecture.drawio). Open it in [draw.io](https://app.diagrams.net) to change it.
+
 ## Project Set Up
 
 ### Kubernetes cluster
